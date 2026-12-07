@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find my plan — Policy Lens by Aldun</title>
+  <meta name="description" content="Tell us who needs cover, where you live, and what matters most to see ranked health insurance plans and yearly prices.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63680c369ec813c2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FBE7A6',
+        'on-gold': '#3B2F01',
+        'success-bg': '#E8F6EE',
+        'success-text': '#2F8A57',
+        'caution-bg': '#FFF4DE',
+        'caution-text': '#B86E00',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#6D3FB5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-tint': '#F3EDFA',
+        'light-on-primary-tint': '#2D1B4A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2D1B4A',
+        'light-surface-subtle': '#F8F6FB',
+        'light-on-surface-subtle': '#2D1B4A',
+        'light-card': '#FFFFFF',
+        'light-on-card': '#2D1B4A',
+        'light-border': '#ECE6F3',
+        'light-muted': '#756A86',
+        'dark-primary': '#B595EE',
+        'dark-on-primary': '#171021',
+        'dark-primary-tint': '#2B1F3F',
+        'dark-on-primary-tint': '#F1EAFA',
+        'dark-surface': '#171021',
+        'dark-on-surface': '#F1EAFA',
+        'dark-surface-subtle': '#1C1429',
+        'dark-on-surface-subtle': '#F1EAFA',
+        'dark-card': '#21172F',
+        'dark-on-card': '#F1EAFA',
+        'dark-border': '#34264A',
+        'dark-muted': '#B4A8C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section-mobile': '48px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'price': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'price-lg': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'step-fade': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'step-fade': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'step-fade': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .step-fade { transition: opacity 180ms ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-tint selection:text-light-primary">
+
+  <!-- Sticky Header (identical shell) -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-sm border-b border-light-border">
+    <div class="max-w-[1120px] mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+      <a href="../home/Home.html" class="flex items-baseline gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">Policy Lens</span>
+        <span class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">by Aldun</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-lg">
+        <a href="../find-my-plan/FindMyPlan.html" aria-current="page" class="font-label text-label-lg text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Find a plan</a>
+        <a href="../results/Results.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Compare</a>
+        <a href="../check-my-policy/CheckMyPolicy.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Check my policy</a>
+        <a href="../home/Home.html#how-it-works" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">How it works</a>
+        <a href="../home/Home.html#learn" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Learn</a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">About</a>
+      </nav>
+
+      <div class="flex items-center gap-sm">
+        <a href="../find-my-plan/FindMyPlan.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2" data-design-text-token="label-lg">
+          Find my plan
+        </a>
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-sheet" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Height White Sheet -->
+  <div id="mobile-nav-sheet" class="fixed inset-0 z-50 bg-light-surface hidden flex-col p-lg" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between pb-md border-b border-light-border">
+      <div class="flex items-baseline gap-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface">Policy Lens</span>
+        <span class="text-body-sm text-light-muted">by Aldun</span>
+      </div>
+      <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-sm py-lg flex-1">
+      <a href="../find-my-plan/FindMyPlan.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-primary px-sm rounded bg-light-primary-tint">Find a plan</a>
+      <a href="../results/Results.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Compare</a>
+      <a href="../check-my-policy/CheckMyPolicy.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Check my policy</a>
+      <a href="../home/Home.html#how-it-works" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">How it works</a>
+      <a href="../home/Home.html#learn" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Learn</a>
+      <a href="../home/Home.html#about" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">About</a>
+    </nav>
+    <a href="../find-my-plan/FindMyPlan.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+      Find my plan
+    </a>
+  </div>
+
+  <main class="flex-1 py-section-mobile md:py-section-desktop bg-light-surface-subtle">
+    <div class="max-w-[640px] mx-auto px-md">
+
+      <!-- Mode Choice -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm mb-lg" role="group" aria-label="Choose your starting point">
+        <button id="mode-new" type="button" aria-pressed="true" class="min-h-[44px] p-md rounded-md border border-light-primary bg-light-primary-tint text-light-on-primary-tint font-label text-label-lg text-left flex items-center gap-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span aria-hidden="true">🏠</span>
+          <span>I’m buying a policy</span>
+        </button>
+        <button id="mode-own" type="button" aria-pressed="false" class="min-h-[44px] p-md rounded-md border border-light-border bg-light-card text-light-on-surface font-label text-label-lg text-left flex items-center gap-sm transition-colors duration-state-change hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span aria-hidden="true">📄</span>
+          <span>I already have a policy</span>
+        </button>
+      </div>
+
+      <!-- Wizard Card -->
+      <section class="bg-light-card border border-light-border rounded-lg p-lg md:p-xl shadow-[0_2px_12px_rgba(70,40,110,0.05)]">
+        <!-- 3-Segment Progress Bar -->
+        <div class="mb-lg" aria-label="Progress">
+          <div class="flex items-center justify-between text-body-sm text-light-muted mb-sm">
+            <span id="step-counter">Step 1 of 3</span>
+          </div>
+          <div class="grid grid-cols-3 gap-xs">
+            <div id="prog-1" class="h-1.5 rounded-full bg-light-primary transition-colors"></div>
+            <div id="prog-2" class="h-1.5 rounded-full bg-light-border transition-colors"></div>
+            <div id="prog-3" class="h-1.5 rounded-full bg-light-border transition-colors"></div>
+          </div>
+        </div>
+
+        <!-- Step 1: Who needs cover? -->
+        <div id="step-1" class="step-fade flex flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-xs" data-design-text-token="headline-md">👨‍👩‍👧 Who needs cover?</h1>
+            <p class="text-body-lg text-light-muted" data-design-text-token="body-lg">Add everyone and their age. Each person’s age sets the price.</p>
+          </div>
+
+          <div id="member-list" class="flex flex-col gap-sm">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div>
+            <p class="font-label text-label-sm text-light-muted mb-sm">Add a member</p>
+            <div class="flex flex-wrap gap-sm" id="add-member-chips">
+              <button type="button" data-add-role="spouse" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-full bg-light-card border border-light-border font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle disabled:bg-light-surface-subtle disabled:text-light-muted disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span aria-hidden="true">💑</span><span>Spouse</span>
+              </button>
+              <button type="button" data-add-role="child" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-full bg-light-card border border-light-border font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle disabled:bg-light-surface-subtle disabled:text-light-muted disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span aria-hidden="true">👶</span><span>Child</span>
+              </button>
+              <button type="button" data-add-role="father" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-full bg-light-card border border-light-border font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle disabled:bg-light-surface-subtle disabled:text-light-muted disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span aria-hidden="true">👴</span><span>Father</span>
+              </button>
+              <button type="button" data-add-role="mother" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-full bg-light-card border border-light-border font-label text-label-lg text-light-on-surface hover:bg-light-surface-subtle disabled:bg-light-surface-subtle disabled:text-light-muted disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span aria-hidden="true">👵</span><span>Mother</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-body-sm text-light-muted">Tip: parents are often cheaper on their own policy.</p>
+
+          <div id="step-1-error" role="alert" aria-live="polite" class="hidden text-body-sm text-error"></div>
+
+          <div class="flex items-center justify-end pt-sm">
+            <button id="step-1-next" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Where do you live? -->
+        <div id="step-2" class="step-fade hidden flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-xs">📍 Where do you live?</h1>
+            <p class="text-body-lg text-light-muted">Prices follow where you live, not where you get treated.</p>
+          </div>
+
+          <div id="city-chips" class="flex flex-wrap gap-sm" role="group" aria-label="Select your city">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="another-city-wrap" class="hidden flex-col gap-xs">
+            <label for="another-city-input" class="font-label text-label-lg text-light-on-surface">Your pincode or city</label>
+            <input id="another-city-input" type="text" placeholder="6-digit pincode, e.g. 311001, or city name" class="min-h-[44px] px-md py-sm rounded border border-light-border bg-light-card text-light-on-surface text-body-lg placeholder:text-light-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div id="step-2-error" role="alert" aria-live="polite" class="hidden text-body-sm text-error"></div>
+
+          <div class="flex items-center justify-between gap-md pt-sm">
+            <button id="step-2-back" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-card text-light-on-surface border border-light-border font-label text-label-lg hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              Back
+            </button>
+            <button id="step-2-next" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: What matters most? -->
+        <div id="step-3" class="step-fade hidden flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface mb-xs">🎯 What matters most?</h1>
+            <p class="text-body-lg text-light-muted">We’ll put the plans that fit this first.</p>
+          </div>
+
+          <div id="need-chips" class="flex flex-wrap gap-sm" role="group" aria-label="What matters most">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <p class="font-label text-label-lg text-light-on-surface">🏥 How much cover?</p>
+            <div id="cover-chips" class="flex flex-wrap gap-sm" role="group" aria-label="Cover amount">
+              <!-- Rendered by JS -->
+            </div>
+            <p class="text-body-sm text-light-muted">₹10 lakh is a common starting point for a family.</p>
+          </div>
+
+          <!-- Own policy section (only when mode = own) -->
+          <div id="own-policy-fields" class="hidden flex-col gap-md pt-md border-t border-light-border">
+            <p class="font-label text-label-lg text-light-on-surface">📄 Your current policy</p>
+            <label for="policy-file-input" class="border border-dashed border-light-primary rounded-md p-lg bg-light-surface-subtle text-center cursor-pointer hover:bg-light-primary-tint transition-colors flex flex-col items-center gap-xs">
+              <i data-lucide="upload" class="w-5 h-5 text-light-primary" aria-hidden="true"></i>
+              <span class="font-label text-label-lg text-light-on-surface">Upload a photo or screenshot of your policy schedule</span>
+              <span class="text-body-sm text-light-muted">PNG, JPG or WebP, max 8 MB. PDF? Screenshot the first page.</span>
+              <span class="text-body-sm text-light-muted">Read once. Not stored.</span>
+              <input id="policy-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+            </label>
+            <p id="upload-status" aria-live="polite" class="hidden text-body-sm text-light-muted"></p>
+
+            <label for="manual-premium-input" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Or enter what you pay each year</span>
+              <input id="manual-premium-input" type="number" min="0" inputmode="numeric" placeholder="e.g. 24000" class="min-h-[44px] px-md py-sm rounded border border-light-border bg-light-card text-light-on-surface text-body-lg placeholder:text-light-muted focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between gap-md pt-sm">
+            <button id="step-3-back" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-card text-light-on-surface border border-light-border font-label text-label-lg hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              Back
+            </button>
+            <button id="step-3-submit" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              Show my plans
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Line under card -->
+      <p class="mt-md text-center text-body-sm text-light-muted">
+        ✓ Free   ✓ No calls or spam   ✓ Nothing saved
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer (identical shell) -->
+  <footer id="footer" class="bg-light-surface border-t border-light-border py-xl">
+    <div class="max-w-[1120px] mx-auto px-md md:px-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-light-border">
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <div class="flex items-baseline gap-sm">
+            <span class="font-headline text-headline-sm text-light-on-surface">Policy Lens</span>
+            <span class="text-body-sm text-light-muted">by Aldun</span>
+          </div>
+          <p class="text-body-sm text-light-muted">Independent health insurance finder, comparer and policy checker for India.</p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Product</h3>
+          <a href="../find-my-plan/FindMyPlan.html" class="text-body-sm text-light-muted hover:text-light-primary">Find a plan</a>
+          <a href="../results/Results.html" class="text-body-sm text-light-muted hover:text-light-primary">Compare</a>
+          <a href="../check-my-policy/CheckMyPolicy.html" class="text-body-sm text-light-muted hover:text-light-primary">Check my policy</a>
+          <a href="../results/Results.html" class="text-body-sm text-light-muted hover:text-light-primary">Plans</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Company</h3>
+          <a href="../home/Home.html#about" class="text-body-sm text-light-muted hover:text-light-primary">About</a>
+          <a href="../home/Home.html#how-it-works" class="text-body-sm text-light-muted hover:text-light-primary">How it works</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Contact</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Learn</h3>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">How much cover?</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Waiting periods &amp; co-pay</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Individual vs floater</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Reading a schedule</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Legal</h3>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Privacy</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Terms</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Disclaimer</a>
+        </div>
+      </div>
+      <div class="pt-lg flex flex-col gap-sm text-body-sm text-light-muted">
+        <p>© 2026 ALDUN Advisory Technologies Ltd. All rights reserved.</p>
+        <p>Policy Lens by ALDUN is an independent advisory platform. It does not underwrite risk or sell insurance. Prices shown are indicative. Always read the policy wording before you buy. [PLACEHOLDER: regulatory registration details, if applicable]</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile nav
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const sheet = document.getElementById('mobile-nav-sheet');
+      const toggleMenu = (open) => {
+        sheet.classList.toggle('hidden', !open);
+        sheet.classList.toggle('flex', open);
+        openBtn.setAttribute('aria-expanded', String(open));
+      };
+      openBtn?.addEventListener('click', () => toggleMenu(true));
+      closeBtn?.addEventListener('click', () => toggleMenu(false));
+
+      // Wizard State
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        mode: params.get('mode') === 'own' ? 'own' : 'new',
+        step: 1,
+        members: [
+          { id: 'you', role: 'you', emoji: '🧑', label: 'You', age: '34', isAdult: true, removable: false },
+          { id: 'spouse', role: 'spouse', emoji: '💑', label: 'Spouse', age: '32', isAdult: true, removable: true },
+          { id: 'child-1', role: 'child', emoji: '👶', label: 'Child', age: '4', isAdult: false, removable: true }
+        ],
+        city: 'Mumbai',
+        anotherCityText: '',
+        need: 'claims',
+        coverIdx: 1, // ₹10 lakh
+        manualPremium: ''
+      };
+
+      const CITIES = ['Delhi', 'Mumbai', 'Bengaluru', 'Hyderabad', 'Pune', 'Chennai', 'Kolkata', 'Ahmedabad', 'Gurgaon', 'Noida', '📌 Another city'];
+      const NEEDS = [
+        { id: 'cost', label: '💰 Lowest price' },
+        { id: 'claims', label: '🛡️ Fewer claim worries' },
+        { id: 'mat', label: '🤰 Maternity' },
+        { id: 'cond', label: '🩺 I have a health condition' }
+      ];
+      const COVERS = ['₹5 lakh', '₹10 lakh', '₹15 lakh', '₹25 lakh', '₹50 lakh'];
+
+      const setMode = (m) => {
+        state.mode = m;
+        const btnNew = document.getElementById('mode-new');
+        const btnOwn = document.getElementById('mode-own');
+        const ownFields = document.getElementById('own-policy-fields');
+        if (m === 'new') {
+          btnNew.setAttribute('aria-pressed', 'true');
+          btnNew.className = 'min-h-[44px] p-md rounded-md border border-light-primary bg-light-primary-tint text-light-on-primary-tint font-label text-label-lg text-left flex items-center gap-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
+          btnOwn.setAttribute('aria-pressed', 'false');
+          btnOwn.className = 'min-h-[44px] p-md rounded-md border border-light-border bg-light-card text-light-on-surface font-label text-label-lg text-left flex items-center gap-sm transition-colors duration-state-change hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
+          ownFields.classList.add('hidden');
+          ownFields.classList.remove('flex');
+        } else {
+          btnOwn.setAttribute('aria-pressed', 'true');
+          btnOwn.className = 'min-h-[44px] p-md rounded-md border border-light-primary bg-light-primary-tint text-light-on-primary-tint font-label text-label-lg text-left flex items-center gap-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
+          btnNew.setAttribute('aria-pressed', 'false');
+          btnNew.className = 'min-h-[44px] p-md rounded-md border border-light-border bg-light-card text-light-on-surface font-label text-label-lg text-left flex items-center gap-sm transition-colors duration-state-change hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
+          ownFields.classList.remove('hidden');
+          ownFields.classList.add('flex');
+        }
+      };
+
+      document.getElementById('mode-new').addEventListener('click', () => setMode('new'));
+      document.getElementById('mode-own').addEventListener('click', () => setMode('own'));
+      setMode(state.mode);
+
+      const renderMembers = () => {
+        const list = document.getElementById('member-list');
+        list.innerHTML = '';
+        state.members.forEach((m, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-md p-sm px-md rounded border border-light-border bg-light-surface';
+          row.innerHTML = `
+            <div class="flex items-center gap-sm">
+              <span aria-hidden="true">${m.emoji}</span>
+              <span class="font-label text-label-lg text-light-on-surface">${m.label}</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <label class="sr-only" for="age-${m.id}">${m.label} age</label>
+              <input id="age-${m.id}" type="number" inputmode="numeric" aria-label="${m.label} age" min="${m.isAdult ? 18 : 0}" max="${m.isAdult ? 99 : 30}" value="${m.age}" placeholder="Age" class="w-20 min-h-[44px] px-sm rounded border border-light-border bg-light-card text-light-on-surface text-body-lg text-center tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              ${m.removable ? `<button type="button" data-remove="${idx}" aria-label="Remove ${m.label}" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-muted hover:bg-light-surface-subtle hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">✕</button>` : '<div class="w-[44px]"></div>'}
+            </div>
+          `;
+          row.querySelector('input').addEventListener('input', (e) => {
+            state.members[idx].age = e.target.value;
+          });
+          const remBtn = row.querySelector('[data-remove]');
+          if (remBtn) {
+            remBtn.addEventListener('click', () => {
+              state.members.splice(idx, 1);
+              renderMembers();
+            });
+          }
+          list.appendChild(row);
+        });
+
+        // Update add chips disabled state
+        const counts = state.members.reduce((acc, m) => { acc[m.role] = (acc[m.role] || 0) + 1; return acc; }, {});
+        document.querySelector('[data-add-role="spouse"]').disabled = (counts.spouse || 0) >= 1;
+        document.querySelector('[data-add-role="child"]').disabled = (counts.child || 0) >= 4;
+        document.querySelector('[data-add-role="father"]').disabled = (counts.father || 0) >= 1;
+        document.querySelector('[data-add-role="mother"]').disabled = (counts.mother || 0) >= 1;
+      };
+
+      document.querySelectorAll('[data-add-role]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-add-role');
+          const map = {
+            spouse: { emoji: '💑', label: 'Spouse', isAdult: true },
+            child: { emoji: '👶', label: 'Child', isAdult: false },
+            father: { emoji: '👴', label: 'Father', isAdult: true },
+            mother: { emoji: '👵', label: 'Mother', isAdult: true }
+          };
+          const meta = map[role];
+          state.members.push({ id: `${role}-${Date.now()}`, role, emoji: meta.emoji, label: meta.label, age: '', isAdult: meta.isAdult, removable: true });
+          renderMembers();
+        });
+      });
+
+      const renderCities = () => {
+        const wrap = document.getElementById('city-chips');
+        wrap.innerHTML = '';
+        CITIES.forEach(c => {
+          const selected = state.city === c;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(selected));
+          btn.className = selected
+            ? 'min-h-[44px] px-md py-sm rounded-full bg-light-primary-tint text-light-primary border border-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+            : 'min-h-[44px] px-md py-sm rounded-full bg-light-card text-light-on-surface border border-light-border font-label text-label-lg hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          btn.textContent = c;
+          btn.addEventListener('click', () => {
+            state.city = c;
+            const anotherWrap = document.getElementById('another-city-wrap');
+            if (c === '📌 Another city') {
+              anotherWrap.classList.remove('hidden');
+              anotherWrap.classList.add('flex');
+            } else {
+              anotherWrap.classList.add('hidden');
+              anotherWrap.classList.remove('flex');
+            }
+            renderCities();
+          });
+          wrap.appendChild(btn);
+        });
+      };
+
+      const renderNeedsAndCover = () => {
+        const needWrap = document.getElementById('need-chips');
+        needWrap.innerHTML = '';
+        NEEDS.forEach(n => {
+          const selected = state.need === n.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(selected));
+          btn.className = selected
+            ? 'min-h-[44px] px-md py-sm rounded-full bg-light-primary-tint text-light-primary border border-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+            : 'min-h-[44px] px-md py-sm rounded-full bg-light-card text-light-on-surface border border-light-border font-label text-label-lg hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          btn.textContent = n.label;
+          btn.addEventListener('click', () => { state.need = n.id; renderNeedsAndCover(); });
+          needWrap.appendChild(btn);
+        });
+
+        const coverWrap = document.getElementById('cover-chips');
+        coverWrap.innerHTML = '';
+        COVERS.forEach((c, idx) => {
+          const selected = state.coverIdx === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(selected));
+          btn.className = selected
+            ? 'min-h-[44px] px-md py-sm rounded-full bg-light-primary-tint text-light-primary border border-light-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+            : 'min-h-[44px] px-md py-sm rounded-full bg-light-card text-light-on-surface border border-light-border font-label text-label-lg hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          btn.textContent = c;
+          btn.addEventListener('click', () => { state.coverIdx = idx; renderNeedsAndCover(); });
+          coverWrap.appendChild(btn);
+        });
+      };
+
+      const goStep = (s) => {
+        state.step = s;
+        document.getElementById('step-counter').textContent = `Step ${s} of 3`;
+        [1, 2, 3].forEach(i => {
+          const el = document.getElementById(`step-${i}`);
+          const prog = document.getElementById(`prog-${i}`);
+          if (i === s) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+          prog.className = i <= s ? 'h-1.5 rounded-full bg-light-primary transition-colors' : 'h-1.5 rounded-full bg-light-border transition-colors';
+        });
+      };
+
+      document.getElementById('step-1-next').addEventListener('click', () => {
+        const err = document.getElementById('step-1-error');
+        for (const m of state.members) {
+          const ageNum = Number(m.age);
+          if (m.age === '' || Number.isNaN(ageNum)) {
+            err.textContent = `Enter a valid age for ${m.label.toLowerCase()} (${m.isAdult ? '18–99' : '0–30'}).`;
+            err.classList.remove('hidden');
+            return;
+          }
+          if (m.isAdult && (ageNum < 18 || ageNum > 99)) {
+            err.textContent = `Enter a valid age for ${m.label.toLowerCase()} (18–99).`;
+            err.classList.remove('hidden');
+            return;
+          }
+          if (!m.isAdult && (ageNum < 0 || ageNum > 30)) {
+            err.textContent = `Enter a valid age for ${m.label.toLowerCase()} (0–30).`;
+            err.classList.remove('hidden');
+            return;
+          }
+        }
+        err.classList.add('hidden');
+        goStep(2);
+      });
+
+      document.getElementById('step-2-back').addEventListener('click', () => goStep(1));
+      document.getElementById('step-2-next').addEventListener('click', () => {
+        const err = document.getElementById('step-2-error');
+        if (state.city === '📌 Another city') {
+          const val = document.getElementById('another-city-input').value.trim();
+          const validPin = /^\d{6}$/.test(val);
+          const validCity = /^[A-Za-z\s.\-]{3,40}$/.test(val);
+          if (!validPin && !validCity) {
+            err.textContent = 'Enter a 6-digit pincode or a city name.';
+            err.classList.remove('hidden');
+            return;
+          }
+          state.anotherCityText = val;
+        }
+        err.classList.add('hidden');
+        goStep(3);
+      });
+
+      document.getElementById('step-3-back').addEventListener('click', () => goStep(2));
+
+      document.getElementById('policy-file-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const status = document.getElementById('upload-status');
+        const btn = document.getElementById('step-3-submit');
+        btn.disabled = true;
+        btn.textContent = 'Reading your policy…';
+        status.classList.remove('hidden');
+        status.textContent = 'Reading your policy…';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = 'Show my plans';
+          status.textContent = 'Couldn’t read that file. Try a clearer image, or enter your yearly premium instead.';
+        }, 900);
+      });
+
+      document.getElementById('step-3-submit').addEventListener('click', () => {
+        const adults = state.members.filter(m => m.isAdult).map(m => Number(m.age));
+        const children = state.members.filter(m => !m.isAdult).length;
+        const cityParam = state.city === '📌 Another city' ? 'Another city' : state.city;
+        const q = new URLSearchParams({
+          mode: state.mode,
+          adults: adults.join(','),
+          children: String(children),
+          city: cityParam,
+          need: state.need,
+          cover: String(state.coverIdx),
+          pay: document.getElementById('manual-premium-input').value || ''
+        });
+        window.location.href = `../results/Results.html?${q.toString()}`;
+      });
+
+      renderMembers();
+      renderCities();
+      renderNeedsAndCover();
+    });
+  </script>
+
+
+</body></html>

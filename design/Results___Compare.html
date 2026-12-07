@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results &amp; Compare — Policy Lens by Aldun</title>
+  <meta name="description" content="Ranked health insurance plans for your family with yearly prices, claim settlement ratios, and side-by-side comparison.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63680c369ec813c2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FBE7A6',
+        'on-gold': '#3B2F01',
+        'success-bg': '#E8F6EE',
+        'success-text': '#2F8A57',
+        'caution-bg': '#FFF4DE',
+        'caution-text': '#B86E00',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#6D3FB5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-tint': '#F3EDFA',
+        'light-on-primary-tint': '#2D1B4A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2D1B4A',
+        'light-surface-subtle': '#F8F6FB',
+        'light-on-surface-subtle': '#2D1B4A',
+        'light-card': '#FFFFFF',
+        'light-on-card': '#2D1B4A',
+        'light-border': '#ECE6F3',
+        'light-muted': '#756A86',
+        'dark-primary': '#B595EE',
+        'dark-on-primary': '#171021',
+        'dark-primary-tint': '#2B1F3F',
+        'dark-on-primary-tint': '#F1EAFA',
+        'dark-surface': '#171021',
+        'dark-on-surface': '#F1EAFA',
+        'dark-surface-subtle': '#1C1429',
+        'dark-on-surface-subtle': '#F1EAFA',
+        'dark-card': '#21172F',
+        'dark-on-card': '#F1EAFA',
+        'dark-border': '#34264A',
+        'dark-muted': '#B4A8C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section-mobile': '48px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'price': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'price-lg': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'step-fade': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'step-fade': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'step-fade': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-tint selection:text-light-primary">
+
+  <!-- Sticky Header (identical shell) -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-sm border-b border-light-border">
+    <div class="max-w-[1120px] mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+      <a href="../home/Home.html" class="flex items-baseline gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">Policy Lens</span>
+        <span class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">by Aldun</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-lg">
+        <a href="../find-my-plan/FindMyPlan.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Find a plan</a>
+        <a href="../results/Results.html" aria-current="page" class="font-label text-label-lg text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Compare</a>
+        <a href="../check-my-policy/CheckMyPolicy.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Check my policy</a>
+        <a href="../home/Home.html#how-it-works" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">How it works</a>
+        <a href="../home/Home.html#learn" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Learn</a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">About</a>
+      </nav>
+
+      <div class="flex items-center gap-sm">
+        <a href="../find-my-plan/FindMyPlan.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2" data-design-text-token="label-lg">
+          Find my plan
+        </a>
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-sheet" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Height White Sheet -->
+  <div id="mobile-nav-sheet" class="fixed inset-0 z-50 bg-light-surface hidden flex-col p-lg" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between pb-md border-b border-light-border">
+      <div class="flex items-baseline gap-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface">Policy Lens</span>
+        <span class="text-body-sm text-light-muted">by Aldun</span>
+      </div>
+      <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-sm py-lg flex-1">
+      <a href="../find-my-plan/FindMyPlan.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Find a plan</a>
+      <a href="../results/Results.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-primary px-sm rounded bg-light-primary-tint">Compare</a>
+      <a href="../check-my-policy/CheckMyPolicy.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Check my policy</a>
+      <a href="../home/Home.html#how-it-works" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">How it works</a>
+      <a href="../home/Home.html#learn" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Learn</a>
+      <a href="../home/Home.html#about" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">About</a>
+    </nav>
+    <a href="../find-my-plan/FindMyPlan.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+      Find my plan
+    </a>
+  </div>
+
+  <main class="flex-1 py-section-mobile md:py-xl bg-light-surface pb-28">
+    <div class="max-w-[920px] mx-auto px-md md:px-lg flex flex-col gap-lg">
+
+      <!-- Header Block -->
+      <div class="flex flex-col gap-xs pb-md border-b border-light-border">
+        <h1 id="results-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Plans that fit your family
+        </h1>
+        <div class="flex flex-wrap items-center gap-sm text-body-lg text-light-muted">
+          <span id="profile-summary">You 34, Spouse 32, Child 4 · Mumbai · ₹10 lakh</span>
+          <a href="../find-my-plan/FindMyPlan.html" class="font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">Change</a>
+        </div>
+      </div>
+
+      <!-- Policy Audit Banner (shown when mode=own) -->
+      <section id="audit-banner" class="hidden rounded-lg p-lg border border-light-border bg-caution-bg flex-col gap-sm" aria-label="Your policy check">
+        <h2 id="audit-headline" class="font-headline text-headline-sm text-light-on-surface"></h2>
+        <p id="audit-sub" class="text-body-md text-light-on-surface"></p>
+        <ul id="audit-flags" class="list-disc pl-lg text-body-md text-light-on-surface flex flex-col gap-xs"></ul>
+        <p id="audit-source-line" class="text-body-sm text-light-muted pt-xs"></p>
+      </section>
+
+      <!-- Ranked Plan Cards -->
+      <section id="plans-list" class="flex flex-col gap-md" aria-label="Ranked health insurance plans">
+        <!-- Rendered by JS -->
+      </section>
+
+      <!-- Side-by-Side Comparison Card -->
+      <section id="compare-section" class="hidden flex-col gap-md pt-lg" aria-label="Side-by-side plan comparison">
+        <div class="bg-light-card border border-light-border rounded-lg p-lg shadow-[0_2px_12px_rgba(70,40,110,0.05)] flex flex-col gap-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">Side-by-side comparison</h2>
+            <p id="compare-takeaway" class="text-body-lg text-light-on-surface"></p>
+          </div>
+          <div class="w-full overflow-x-auto border border-light-border rounded-md">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead id="compare-thead" class="bg-light-surface-subtle border-b border-light-border"></thead>
+              <tbody id="compare-tbody" class="divide-y divide-light-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footnote & Start Over -->
+      <div class="pt-md border-t border-light-border flex flex-col gap-sm text-body-sm text-light-muted">
+        <p>
+          “Insurer-quoted” prices come from rates the insurer quoted in October 2026 (Niva Bupa ReAssure 3.0, ages 25–50, ₹5 or ₹10 lakh). Other prices are estimates scaled from published sample premiums, so your exact price may differ. Claim settlement ratios are insurer-level, FY 2025–26, as published by PolicyX.
+        </p>
+        <div>
+          <a href="../find-my-plan/FindMyPlan.html" class="font-label text-label-lg text-light-primary hover:underline">Start over</a>
+        </div>
+      </div>
+
+      <!-- Quiet Optional Card: Want to talk to a person? -->
+      <section class="bg-light-surface-subtle border border-light-border rounded-lg p-lg flex flex-col gap-md" aria-label="Optional callback request">
+        <div>
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Want to talk to a person?</h2>
+          <p class="text-body-md text-light-muted mt-xs">Optional. Share your details only if you would like a callback to walk through these plans.</p>
+        </div>
+        <form id="callback-form" class="grid grid-cols-1 sm:grid-cols-3 gap-md items-end">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Name</span>
+            <input type="text" required placeholder="Your name" class="min-h-[44px] px-md rounded border border-light-border bg-light-card text-light-on-surface text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Mobile</span>
+            <input type="tel" inputmode="numeric" required placeholder="10-digit mobile" class="min-h-[44px] px-md rounded border border-light-border bg-light-card text-light-on-surface text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          </label>
+          <div class="flex items-center gap-sm">
+            <label class="flex flex-col gap-xs flex-1">
+              <span class="font-label text-label-sm text-light-on-surface">Preferred time</span>
+              <input type="text" placeholder="e.g. Weekdays 4–6 pm" class="min-h-[44px] px-md rounded border border-light-border bg-light-card text-light-on-surface text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            </label>
+            <button type="submit" class="min-h-[44px] px-md rounded bg-light-card border border-light-border font-label text-label-lg text-light-on-surface hover:bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              Request
+            </button>
+          </div>
+        </form>
+        <p id="callback-status" class="hidden text-body-sm text-light-on-surface"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Compare Bar -->
+  <div id="compare-bar" class="fixed bottom-0 inset-x-0 z-30 bg-light-card border-t border-light-border shadow-[0_-2px_12px_rgba(70,40,110,0.06)] hidden">
+    <div class="max-w-[920px] mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+      <span id="compare-count-text" class="font-label text-label-lg text-light-on-surface">0 selected (up to 3)</span>
+      <button id="compare-go-btn" type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        Compare side by side
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer (identical shell) -->
+  <footer id="footer" class="bg-light-surface border-t border-light-border py-xl">
+    <div class="max-w-[1120px] mx-auto px-md md:px-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-light-border">
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <div class="flex items-baseline gap-sm">
+            <span class="font-headline text-headline-sm text-light-on-surface">Policy Lens</span>
+            <span class="text-body-sm text-light-muted">by Aldun</span>
+          </div>
+          <p class="text-body-sm text-light-muted">Independent health insurance finder, comparer and policy checker for India.</p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Product</h3>
+          <a href="../find-my-plan/FindMyPlan.html" class="text-body-sm text-light-muted hover:text-light-primary">Find a plan</a>
+          <a href="../results/Results.html" class="text-body-sm text-light-muted hover:text-light-primary">Compare</a>
+          <a href="../check-my-policy/CheckMyPolicy.html" class="text-body-sm text-light-muted hover:text-light-primary">Check my policy</a>
+          <a href="../results/Results.html" class="text-body-sm text-light-muted hover:text-light-primary">Plans</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Company</h3>
+          <a href="../home/Home.html#about" class="text-body-sm text-light-muted hover:text-light-primary">About</a>
+          <a href="../home/Home.html#how-it-works" class="text-body-sm text-light-muted hover:text-light-primary">How it works</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Contact</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Learn</h3>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">How much cover?</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Waiting periods &amp; co-pay</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Individual vs floater</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Reading a schedule</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Legal</h3>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Privacy</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Terms</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Disclaimer</a>
+        </div>
+      </div>
+      <div class="pt-lg flex flex-col gap-sm text-body-sm text-light-muted">
+        <p>© 2026 ALDUN Advisory Technologies Ltd. All rights reserved.</p>
+        <p>Policy Lens by ALDUN is an independent advisory platform. It does not underwrite risk or sell insurance. Prices shown are indicative. Always read the policy wording before you buy. [PLACEHOLDER: regulatory registration details, if applicable]</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile nav
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const sheet = document.getElementById('mobile-nav-sheet');
+      const toggleMenu = (open) => {
+        sheet.classList.toggle('hidden', !open);
+        sheet.classList.toggle('flex', open);
+        openBtn.setAttribute('aria-expanded', String(open));
+      };
+      openBtn?.addEventListener('click', () => toggleMenu(true));
+      closeBtn?.addEventListener('click', () => toggleMenu(false));
+
+      // Section 18 Plan Dataset
+      const PLANS = [
+        { slug: 'optima-secure', name: 'Optima Secure', insurer: 'HDFC ERGO', base: 13100, claimsRatio: 97.37, tags: ['big'], features: ['Up to 4x cover through plan benefits', 'Cover increases from day one', 'Optional critical illness cover'], bestFor: 'a bigger safety net on a base cover' },
+        { slug: 'care-supreme', name: 'Care Supreme', insurer: 'Care Health', base: 6100, claimsRatio: 96.74, tags: ['cost'], features: ['No room-rent restriction', 'Bonus up to 500% on your cover', 'Air ambulance up to ₹5 lakh a year'], bestFor: 'a low price with a growing cover' },
+        { slug: 'activ-health-platinum-enhanced', name: 'Activ Health Platinum Enhanced', insurer: 'Aditya Birla', base: 8215, claimsRatio: 95.68, tags: ['cond'], features: ['Chronic disease management programme', 'Mental illness treatment cover', 'International cashless treatment'], bestFor: 'people managing a long-term condition' },
+        { slug: 'prohealth-prime', name: 'ProHealth Prime', insurer: 'ManipalCigna', base: 12640, claimsRatio: 93.70, tags: ['flex'], features: ['Three variants to choose from', 'Flexible cover options', 'Benefits matched to your health needs'], bestFor: 'choosing exactly the cover you want' },
+        { slug: 'aspire', name: 'Aspire', insurer: 'Niva Bupa', base: 5924, claimsRatio: 92.39, tags: ['cost', 'mat'], features: ['Maternity and infertility cover', 'No sub-limit on surgeries', 'Unused sum insured carries forward'], bestFor: 'couples planning a baby' },
+        { slug: 'reassure-3', name: 'ReAssure 3.0', insurer: 'Niva Bupa', base: 6400, claimsRatio: 92.39, tags: ['fam'], features: ['Unlimited cover option', 'Cover refills after your first paid claim', 'Premium locked by entry age until a claim'], bestFor: 'families who want cover that refills', pts: [[25, 7392], [30, 7529], [35, 7664], [50, 13413]] },
+        { slug: 'lifeline-supreme', name: 'Lifeline Supreme', insurer: 'Royal Sundaram', base: 7519, claimsRatio: 90.25, tags: ['fam'], features: ['Teleconsultation included', 'Domestic air ambulance', 'International hospitalisation cover'], bestFor: 'extra hospital and emergency benefits' },
+        { slug: 'assure', name: 'Assure', insurer: 'Star Health', base: 7259, claimsRatio: 86.34, tags: ['mat', 'fam'], features: ['Cover restores automatically', 'Wellness renewal discount', 'Maternity and newborn benefits'], bestFor: 'families who want cover restored after a claim' }
+      ];
+
+      // Section 17 Pricing & Ranking Engine
+      const COVER_MULT = [1.0, 1.4, 1.7, 2.2, 3.2];
+      const COVER_LABELS = ['₹5 lakh', '₹10 lakh', '₹15 lakh', '₹25 lakh', '₹50 lakh'];
+
+      const ageF = (a) => {
+        if (a <= 25) return 0.85;
+        if (a <= 30) return 1.00;
+        if (a <= 35) return 1.25;
+        if (a <= 40) return 1.55;
+        if (a <= 45) return 1.95;
+        if (a <= 50) return 2.50;
+        if (a <= 60) return 3.80;
+        return 6.00;
+      };
+
+      const indivPrice = (plan, age, coverIdx) => {
+        if (plan.pts) {
+          const pts = plan.pts;
+          let base10;
+          if (age <= pts[0][0]) base10 = pts[0][1];
+          else if (age >= pts[pts.length - 1][0]) base10 = pts[pts.length - 1][1] * (ageF(age) / ageF(50));
+          else {
+            for (let i = 0; i < pts.length - 1; i++) {
+              const [a1, p1] = pts[i];
+              const [a2, p2] = pts[i + 1];
+              if (age >= a1 && age <= a2) {
+                base10 = p1 + ((age - a1) / (a2 - a1)) * (p2 - p1);
+                break;
+              }
+            }
+          }
+          if (coverIdx === 0) return base10 * 0.85;
+          if (coverIdx === 1) return base10;
+          return base10 * (COVER_MULT[coverIdx] / 1.4);
+        }
+        return plan.base * ageF(age) * COVER_MULT[coverIdx];
+      };
+
+      const familyPrice = (plan, adults, childrenCount, city, coverIdx) => {
+        const sorted = [...adults].sort((a, b) => b - a);
+        let total = 0;
+        sorted.forEach((age, i) => {
+          total += indivPrice(plan, age, coverIdx) * (i === 0 ? 1 : 0.68);
+        });
+        total += childrenCount * (indivPrice(plan, 25, coverIdx) * 0.5);
+        if (city === 'Another city') total *= 0.9;
+        const yearly = Math.round(total / 100) * 100;
+        const monthly = Math.round(yearly / 12);
+        const isQuoted = Boolean(plan.pts && (coverIdx === 0 || coverIdx === 1) && adults.every(a => a >= 25 && a <= 50));
+        return { yearly, monthly, isQuoted };
+      };
+
+      // Parse URL params or defaults
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode') === 'own' ? 'own' : 'new';
+      const adults = (params.get('adults') || '34,32').split(',').map(Number).filter(n => !Number.isNaN(n) && n > 0);
+      const childrenCount = Number(params.get('children') || '1');
+      const city = params.get('city') || 'Mumbai';
+      const need = params.get('need') || 'claims';
+      const coverIdx = Math.min(4, Math.max(0, Number(params.get('cover') || '1')));
+      const manualPay = Number(params.get('pay') || '0');
+
+      const fmt = (n) => '₹' + n.toLocaleString('en-IN');
+
+      // Update header summary
+      document.getElementById('results-heading').textContent = mode === 'own' ? 'How your policy compares' : 'Plans that fit your family';
+      const peopleSummary = adults.map((a, i) => i === 0 ? `You ${a}` : `Adult ${a}`).join(', ') + (childrenCount > 0 ? `, ${childrenCount} Child` : '');
+      document.getElementById('profile-summary').textContent = `${peopleSummary} · ${city} · ${COVER_LABELS[coverIdx]}`;
+
+      // Compute prices & rank
+      const priced = PLANS.map(p => ({ ...p, ...familyPrice(p, adults, childrenCount, city, coverIdx) }));
+      const mc = Math.max(...priced.map(p => p.claimsRatio));
+      const mp = Math.min(...priced.map(p => p.yearly));
+
+      const ranked = priced.map(p => {
+        let score;
+        if (need === 'cost') score = 0.8 * (mp / p.yearly) + 0.2 * (p.claimsRatio / mc);
+        else if (need === 'claims') score = 0.85 * (p.claimsRatio / mc) + 0.15 * (mp / p.yearly);
+        else {
+          score = 0.6 * (p.claimsRatio / mc) + 0.4 * (mp / p.yearly);
+          if (need === 'mat' && p.tags.includes('mat')) score += 0.5;
+          if (need === 'cond' && p.tags.includes('cond')) score += 0.5;
+        }
+        let why;
+        if (need === 'cost') why = `${fmt(p.yearly)} a year is among the lowest here. Best for ${p.bestFor}.`;
+        else if (need === 'claims') why = `Settles ${p.claimsRatio}% of claims, one of the higher rates here. Best for ${p.bestFor}.`;
+        else if (need === 'mat') why = p.tags.includes('mat') ? `Includes maternity cover. Best for ${p.bestFor}.` : `Strong overall, but check maternity waiting periods. Best for ${p.bestFor}.`;
+        else why = p.tags.includes('cond') ? `Built around long-term condition care. Best for ${p.bestFor}.` : `Check the waiting period for your condition first. Best for ${p.bestFor}.`;
+        return { ...p, score, why };
+      }).sort((a, b) => b.score - a.score);
+
+      // Policy audit banner if mode=own
+      if (mode === 'own') {
+        const banner = document.getElementById('audit-banner');
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        const cheapest = [...ranked].sort((a, b) => a.yearly - b.yearly)[0];
+        const pay = manualPay > 0 ? manualPay : 24000;
+        const diff = pay - cheapest.yearly;
+        if (diff > 1500) {
+          document.getElementById('audit-headline').textContent = `You could pay about ${fmt(diff)} less a year`;
+          document.getElementById('audit-sub').textContent = `${cheapest.name} (${cheapest.insurer}) is around ${fmt(cheapest.yearly)} a year for your family. A new policy can restart waiting periods, so check those before switching.`;
+        } else {
+          banner.classList.replace('bg-caution-bg', 'bg-success-bg');
+          document.getElementById('audit-headline').textContent = 'Your policy looks in good shape';
+          document.getElementById('audit-sub').textContent = `Your current premium (${fmt(pay)} a year) is close to the lowest-priced options for your cover.`;
+        }
+        document.getElementById('audit-source-line').textContent = `Entered premium: ${fmt(pay)} a year · Cover: ${COVER_LABELS[coverIdx]}`;
+      }
+
+      // Render plan cards
+      const selectedSlugs = new Set(['care-supreme', 'reassure-3']);
+      const listEl = document.getElementById('plans-list');
+
+      const updateCompareBar = () => {
+        const bar = document.getElementById('compare-bar');
+        const countText = document.getElementById('compare-count-text');
+        const goBtn = document.getElementById('compare-go-btn');
+        if (selectedSlugs.size === 0) {
+          bar.classList.add('hidden');
+        } else {
+          bar.classList.remove('hidden');
+          countText.textContent = `${selectedSlugs.size} selected (up to 3)`;
+          goBtn.disabled = selectedSlugs.size < 2;
+        }
+      };
+
+      ranked.forEach((p, idx) => {
+        const isBest = idx === 0;
+        const card = document.createElement('article');
+        card.className = isBest
+          ? 'bg-light-primary-tint border border-light-primary rounded-lg p-md shadow-[0_2px_12px_rgba(70,40,110,0.05)] flex flex-col gap-md'
+          : 'bg-light-card border border-light-border rounded-lg p-md shadow-[0_2px_12px_rgba(70,40,110,0.05)] flex flex-col gap-md';
+
+        const textMuted = isBest ? 'text-light-on-primary-tint' : 'text-light-muted';
+        const textMain = isBest ? 'text-light-on-primary-tint' : 'text-light-on-surface';
+
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-sm">
+            <div>
+              ${isBest ? '<span class="inline-block px-sm py-xs rounded-full bg-gold text-on-gold font-label text-label-sm mb-xs">Best fit for you</span>' : ''}
+              <h2 class="font-title text-title-md ${textMain}">${p.name}</h2>
+              <p class="text-body-sm ${textMuted}">${p.insurer}</p>
+            </div>
+            <div class="sm:text-right tabular-nums">
+              <p class="font-price text-price-lg ${textMain}">${fmt(p.yearly)}</p>
+              <p class="text-body-sm ${textMuted}">a year · about ${fmt(p.monthly)} a month</p>
+            </div>
+          </div>
+          <p class="text-body-md ${textMain}">${p.why}</p>
+          <ul class="flex flex-col gap-xs text-body-sm ${textMain}">
+            ${p.features.map(f => `
+              <li class="flex items-center gap-sm">
+                <i data-lucide="check" class="w-4 h-4 text-success-text shrink-0" aria-hidden="true"></i>
+                <span>${f}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="pt-sm border-t border-light-border flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="px-sm py-xs rounded-full border border-light-border bg-light-card text-body-sm text-light-on-surface tabular-nums">Claims settled ${p.claimsRatio}%</span>
+              <span class="px-sm py-xs rounded-full border border-light-border bg-light-card text-body-sm text-light-on-surface">${p.isQuoted ? 'Insurer-quoted rate' : 'Estimated price'}</span>
+            </div>
+            <label class="inline-flex items-center gap-sm min-h-[44px] px-sm cursor-pointer">
+              <input type="checkbox" data-compare="${p.slug}" ${selectedSlugs.has(p.slug) ? 'checked' : ''} class="w-5 h-5 rounded border-light-border text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-lg ${textMain}">Compare</span>
+            </label>
+          </div>
+        `;
+
+        card.querySelector('[data-compare]').addEventListener('change', (e) => {
+          const cb = e.target;
+          if (cb.checked) {
+            if (selectedSlugs.size >= 3) { cb.checked = false; return; }
+            selectedSlugs.add(p.slug);
+          } else {
+            selectedSlugs.delete(p.slug);
+          }
+          updateCompareBar();
+        });
+
+        listEl.appendChild(card);
+      });
+
+      if (window.lucide) lucide.createIcons();
+      updateCompareBar();
+
+      // Compare table render & smooth scroll
+      const renderCompareTable = () => {
+        const chosen = ranked.filter(p => selectedSlugs.has(p.slug));
+        if (chosen.length < 2) return;
+        const cheapest = [...chosen].sort((a, b) => a.yearly - b.yearly)[0];
+        const priciest = [...chosen].sort((a, b) => b.yearly - a.yearly)[0];
+        const topClaims = [...chosen].sort((a, b) => b.claimsRatio - a.claimsRatio)[0];
+
+        document.getElementById('compare-takeaway').textContent =
+          `The cheapest costs ${fmt(priciest.yearly - cheapest.yearly)} a year less than the priciest. ${topClaims.name} settles the most claims (${topClaims.claimsRatio}%).`;
+
+        document.getElementById('compare-thead').innerHTML = `
+          <tr>
+            <th scope="col" class="p-md font-label text-label-sm text-light-muted">Compare</th>
+            ${chosen.map(c => `<th scope="col" class="p-md font-title text-title-md text-light-on-surface">${c.name}<span class="block font-body text-body-sm text-light-muted">${c.insurer}</span></th>`).join('')}
+          </tr>
+        `;
+
+        document.getElementById('compare-tbody').innerHTML = `
+          <tr>
+            <th scope="row" class="p-md font-label text-label-sm text-light-muted">Price a year</th>
+            ${chosen.map(c => `<td class="p-md tabular-nums"><span class="block font-price text-title-md text-light-on-surface">${fmt(c.yearly)}</span><span class="text-body-sm text-light-muted">${c.isQuoted ? 'insurer-quoted' : 'estimate'}</span></td>`).join('')}
+          </tr>
+          <tr>
+            <th scope="row" class="p-md font-label text-label-sm text-light-muted">Claims settled</th>
+            ${chosen.map(c => `<td class="p-md tabular-nums text-body-md text-light-on-surface">${c.claimsRatio}%</td>`).join('')}
+          </tr>
+          <tr>
+            <th scope="row" class="p-md font-label text-label-sm text-light-muted">Best for</th>
+            ${chosen.map(c => `<td class="p-md text-body-md text-light-on-surface">${c.bestFor}</td>`).join('')}
+          </tr>
+          <tr>
+            <th scope="row" class="p-md font-label text-label-sm text-light-muted align-top">What you get</th>
+            ${chosen.map(c => `<td class="p-md text-body-sm text-light-on-surface"><ul class="list-disc pl-md space-y-1">${c.features.map(f => `<li>${f}</li>`).join('')}</ul></td>`).join('')}
+          </tr>
+        `;
+
+        const sec = document.getElementById('compare-section');
+        sec.classList.remove('hidden');
+        sec.classList.add('flex');
+      };
+
+      renderCompareTable();
+
+      document.getElementById('compare-go-btn').addEventListener('click', () => {
+        renderCompareTable();
+        document.getElementById('compare-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('callback-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const st = document.getElementById('callback-status');
+        st.textContent = 'Thank you. We’ll reach out at your preferred time.';
+        st.classList.remove('hidden');
+      });
+    });
+  </script>
+
+
+</body></html>

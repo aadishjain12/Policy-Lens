@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check my policy — Policy Lens by Aldun</title>
+  <meta name="description" content="Upload a photo of your health insurance policy schedule or enter your premium to check if you are overpaying or have gaps.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63680c369ec813c2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FBE7A6',
+        'on-gold': '#3B2F01',
+        'success-bg': '#E8F6EE',
+        'success-text': '#2F8A57',
+        'caution-bg': '#FFF4DE',
+        'caution-text': '#B86E00',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#6D3FB5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-tint': '#F3EDFA',
+        'light-on-primary-tint': '#2D1B4A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#2D1B4A',
+        'light-surface-subtle': '#F8F6FB',
+        'light-on-surface-subtle': '#2D1B4A',
+        'light-card': '#FFFFFF',
+        'light-on-card': '#2D1B4A',
+        'light-border': '#ECE6F3',
+        'light-muted': '#756A86',
+        'dark-primary': '#B595EE',
+        'dark-on-primary': '#171021',
+        'dark-primary-tint': '#2B1F3F',
+        'dark-on-primary-tint': '#F1EAFA',
+        'dark-surface': '#171021',
+        'dark-on-surface': '#F1EAFA',
+        'dark-surface-subtle': '#1C1429',
+        'dark-on-surface-subtle': '#F1EAFA',
+        'dark-card': '#21172F',
+        'dark-on-card': '#F1EAFA',
+        'dark-border': '#34264A',
+        'dark-muted': '#B4A8C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section-mobile': '48px',
+        'section-desktop': '88px',
+      },
+      fontFamily: {
+        'headline': ['"Public Sans"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'price': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'price-lg': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'step-fade': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'step-fade': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'step-fade': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-tint selection:text-light-primary">
+
+  <!-- Sticky Header (identical shell) -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-sm border-b border-light-border">
+    <div class="max-w-[1120px] mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+      <a href="../home/Home.html" class="flex items-baseline gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">Policy Lens</span>
+        <span class="font-body text-body-sm text-light-muted" data-design-text-token="body-sm">by Aldun</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-lg">
+        <a href="../find-my-plan/FindMyPlan.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Find a plan</a>
+        <a href="../results/Results.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Compare</a>
+        <a href="../check-my-policy/CheckMyPolicy.html" aria-current="page" class="font-label text-label-lg text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Check my policy</a>
+        <a href="../home/Home.html#how-it-works" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">How it works</a>
+        <a href="../home/Home.html#learn" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">Learn</a>
+        <a href="../home/Home.html#about" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded-sm" data-design-text-token="label-lg">About</a>
+      </nav>
+
+      <div class="flex items-center gap-sm">
+        <a href="../find-my-plan/FindMyPlan.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2" data-design-text-token="label-lg">
+          Find my plan
+        </a>
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-sheet" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Height White Sheet -->
+  <div id="mobile-nav-sheet" class="fixed inset-0 z-50 bg-light-surface hidden flex-col p-lg" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between pb-md border-b border-light-border">
+      <div class="flex items-baseline gap-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface">Policy Lens</span>
+        <span class="text-body-sm text-light-muted">by Aldun</span>
+      </div>
+      <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded text-light-on-surface hover:bg-light-surface-subtle">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-sm py-lg flex-1">
+      <a href="../find-my-plan/FindMyPlan.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Find a plan</a>
+      <a href="../results/Results.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Compare</a>
+      <a href="../check-my-policy/CheckMyPolicy.html" class="min-h-[44px] flex items-center font-label text-label-lg text-light-primary px-sm rounded bg-light-primary-tint">Check my policy</a>
+      <a href="../home/Home.html#how-it-works" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">How it works</a>
+      <a href="../home/Home.html#learn" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">Learn</a>
+      <a href="../home/Home.html#about" class="min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface px-sm rounded hover:bg-light-surface-subtle">About</a>
+    </nav>
+    <a href="../find-my-plan/FindMyPlan.html" class="inline-flex items-center justify-center min-h-[44px] w-full px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+      Find my plan
+    </a>
+  </div>
+
+  <main class="flex-1 py-section-mobile md:py-section-desktop bg-light-surface">
+    <div class="max-w-[720px] mx-auto px-md md:px-lg flex flex-col gap-xl">
+
+      <!-- Intro -->
+      <div class="flex flex-col gap-sm">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Is your policy good enough?
+        </h1>
+        <p class="font-body text-body-lg text-light-muted max-w-prose" data-design-text-token="body-lg">
+          Upload a photo of your policy schedule, or enter what you pay each year. We’ll tell you in plain words whether you pay too much or have gaps.
+        </p>
+      </div>
+
+      <!-- Upload & Manual Card -->
+      <section class="bg-light-card border border-light-border rounded-lg p-lg md:p-xl shadow-[0_2px_12px_rgba(70,40,110,0.05)] flex flex-col gap-lg">
+        <div>
+          <label for="check-file-input" class="border border-dashed border-light-primary rounded-md p-xl bg-light-surface-subtle text-center cursor-pointer hover:bg-light-primary-tint transition-colors flex flex-col items-center gap-sm">
+            <i data-lucide="upload" class="w-6 h-6 text-light-primary" aria-hidden="true"></i>
+            <span class="font-title text-title-md text-light-on-surface">Upload your policy schedule</span>
+            <span class="text-body-md text-light-muted max-w-md">Upload a photo or screenshot of the page with your insurer, plan, cover and premium (PNG, JPG, WebP, max 8 MB). PDF? Screenshot the first page.</span>
+            <span class="inline-flex items-center gap-xs text-body-sm text-light-muted pt-xs">
+              <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Read once. Not stored.</span>
+            </span>
+            <input id="check-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+          </label>
+          <p id="check-upload-status" aria-live="polite" class="hidden text-body-sm text-light-muted mt-sm"></p>
+        </div>
+
+        <div class="pt-md border-t border-light-border flex flex-col gap-md">
+          <p class="font-title text-title-md text-light-on-surface">Or enter your details manually</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label for="manual-pay" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface">What you pay each year (₹)</span>
+              <input id="manual-pay" type="number" min="0" inputmode="numeric" value="28500" class="min-h-[44px] px-md rounded border border-light-border bg-light-card text-light-on-surface text-body-lg tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            </label>
+            <label for="manual-cover" class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Current cover (sum insured)</span>
+              <select id="manual-cover" class="min-h-[44px] px-md rounded border border-light-border bg-light-card text-light-on-surface text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                <option value="0">₹5 lakh</option>
+                <option value="1" selected>₹10 lakh</option>
+                <option value="2">₹15 lakh</option>
+                <option value="3">₹25 lakh</option>
+                <option value="4">₹50 lakh</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <button id="check-now-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              Check my policy
+            </button>
+            <a href="../find-my-plan/FindMyPlan.html?mode=own" class="font-label text-label-lg text-light-primary hover:underline">
+              Include family ages for an exact comparison
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Look At -->
+      <section class="bg-light-surface-subtle border border-light-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-light-on-surface">What we look at</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-md text-body-md text-light-on-surface">
+          <li class="flex items-start gap-sm">
+            <i data-lucide="check" class="w-4 h-4 text-success-text shrink-0 mt-1" aria-hidden="true"></i>
+            <span><strong>Price vs similar plans:</strong> Whether you could get comparable cover for less.</span>
+          </li>
+          <li class="flex items-start gap-sm">
+            <i data-lucide="check" class="w-4 h-4 text-success-text shrink-0 mt-1" aria-hidden="true"></i>
+            <span><strong>Room-rent limits:</strong> Caps that can cut your whole hospital claim, not just the room charge.</span>
+          </li>
+          <li class="flex items-start gap-sm">
+            <i data-lucide="check" class="w-4 h-4 text-success-text shrink-0 mt-1" aria-hidden="true"></i>
+            <span><strong>Co-pay:</strong> Any percentage of every claim you have to pay yourself.</span>
+          </li>
+          <li class="flex items-start gap-sm">
+            <i data-lucide="check" class="w-4 h-4 text-success-text shrink-0 mt-1" aria-hidden="true"></i>
+            <span><strong>Waiting periods &amp; cover size:</strong> Whether ₹10 lakh or more is safer for your family.</span>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer (identical shell) -->
+  <footer id="footer" class="bg-light-surface border-t border-light-border py-xl">
+    <div class="max-w-[1120px] mx-auto px-md md:px-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-light-border">
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <div class="flex items-baseline gap-sm">
+            <span class="font-headline text-headline-sm text-light-on-surface">Policy Lens</span>
+            <span class="text-body-sm text-light-muted">by Aldun</span>
+          </div>
+          <p class="text-body-sm text-light-muted">Independent health insurance finder, comparer and policy checker for India.</p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Product</h3>
+          <a href="../find-my-plan/FindMyPlan.html" class="text-body-sm text-light-muted hover:text-light-primary">Find a plan</a>
+          <a href="../results/Results.html" class="text-body-sm text-light-muted hover:text-light-primary">Compare</a>
+          <a href="../check-my-policy/CheckMyPolicy.html" class="text-body-sm text-light-muted hover:text-light-primary">Check my policy</a>
+          <a href="../results/Results.html" class="text-body-sm text-light-muted hover:text-light-primary">Plans</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Company</h3>
+          <a href="../home/Home.html#about" class="text-body-sm text-light-muted hover:text-light-primary">About</a>
+          <a href="../home/Home.html#how-it-works" class="text-body-sm text-light-muted hover:text-light-primary">How it works</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Contact</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Learn</h3>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">How much cover?</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Waiting periods &amp; co-pay</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Individual vs floater</a>
+          <a href="../home/Home.html#learn" class="text-body-sm text-light-muted hover:text-light-primary">Reading a schedule</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <h3 class="font-label text-label-lg text-light-on-surface">Legal</h3>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Privacy</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Terms</a>
+          <a href="#footer" class="text-body-sm text-light-muted hover:text-light-primary">Disclaimer</a>
+        </div>
+      </div>
+      <div class="pt-lg flex flex-col gap-sm text-body-sm text-light-muted">
+        <p>© 2026 ALDUN Advisory Technologies Ltd. All rights reserved.</p>
+        <p>Policy Lens by ALDUN is an independent advisory platform. It does not underwrite risk or sell insurance. Prices shown are indicative. Always read the policy wording before you buy. [PLACEHOLDER: regulatory registration details, if applicable]</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const sheet = document.getElementById('mobile-nav-sheet');
+      const toggleMenu = (open) => {
+        sheet.classList.toggle('hidden', !open);
+        sheet.classList.toggle('flex', open);
+        openBtn.setAttribute('aria-expanded', String(open));
+      };
+      openBtn?.addEventListener('click', () => toggleMenu(true));
+      closeBtn?.addEventListener('click', () => toggleMenu(false));
+
+      document.getElementById('check-file-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const st = document.getElementById('check-upload-status');
+        const btn = document.getElementById('check-now-btn');
+        btn.disabled = true;
+        btn.textContent = 'Reading your policy…';
+        st.classList.remove('hidden');
+        st.textContent = 'Reading your policy…';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = 'Check my policy';
+          st.textContent = 'Couldn’t read that file. Try a clearer image, or enter your yearly premium instead.';
+        }, 900);
+      });
+
+      document.getElementById('check-now-btn').addEventListener('click', () => {
+        const pay = document.getElementById('manual-pay').value || '24000';
+        const cover = document.getElementById('manual-cover').value || '1';
+        window.location.href = `../results/Results.html?mode=own&adults=34,32&children=1&city=Mumbai&need=cost&cover=${cover}&pay=${pay}`;
+      });
+    });
+  </script>
+
+
+</body></html>
